@@ -23,17 +23,15 @@ import categorias from "./controllers/categorias";
 import situacoesProduto from "./controllers/situacoesProduto";
 import { verificarToken } from "./middlewares/auth";
 
-
-//publicas 
+// pública (login, registro, esqueci-senha, redefinir-senha)
 app.use('/', login);
 
-
-//criar rotas
+// protegidas (exigem token)
 app.use('/', verificarToken, usuarios);
 app.use('/', verificarToken, produtos);
 app.use('/', verificarToken, situacoes);
 app.use('/', verificarToken, categorias);
-app.use('/', verificarToken,situacoesProduto);
+app.use('/', verificarToken, situacoesProduto);
 
 // Iniciar o servidor na porta 8080
 app.listen(8080, () => {
