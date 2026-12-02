@@ -20,6 +20,7 @@ const esquemaEdicao = yup.object({
   situacao_id: yup.number().typeError("A situação deve ser um número").required("A situação é obrigatória").integer().positive(),
 });
 
+
 // LISTAR usuários (com paginação)
 router.get("/usuarios", async (req: Request, res: Response) => {
   try {
